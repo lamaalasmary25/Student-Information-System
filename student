@@ -1,2 +1,44 @@
-# OOP-java-
-print()
+package student;
+
+//enum s{DIPLOM,BACHELOR,MASTER,DOCTORATE}//في كلاس الابن 
+
+public class Student {
+	private String ID;
+	private String Name;
+	private double Grade;
+	
+	
+	public Student(String iD, String name) {
+		this.ID = iD;
+		this.Name = name;
+	}
+
+	public Student(String iD, String name, double grade) {
+		this.ID = null;
+		this.Name = null;
+		this.Grade = 0;
+	}
+
+	public void setID(String iD) {
+		this.ID = iD;
+	}
+	
+	public String getID() {
+		return ID;
+	}
+	
+	public void setName(String name) {
+		this.Name = name;
+	}
+	
+	public String getName() {
+		return Name;
+	}
+
+	public void setGrade(double grade) {
+		this.Grade = grade;
+	}
+
+	public  double getGrade() {
+		return Grade;
+	}
