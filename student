@@ -2,21 +2,31 @@ package student;
 
 //enum s{DIPLOM,BACHELOR,MASTER,DOCTORATE}//في كلاس الابن 
 
+import java.util.ArrayList;
+
+
 public class Student {
 	private String ID;
 	private String Name;
 	private double Grade;
 	
+	private ArrayList<String>studentCourses;
+	
+	
+	
 	
 	public Student(String iD, String name) {
 		this.ID = iD;
 		this.Name = name;
+		this.Grade = 0;
+		this.studentCourses = new ArrayList<>();
 	}
 
 	public Student(String iD, String name, double grade) {
 		this.ID = null;
 		this.Name = null;
 		this.Grade = 0;
+		this.studentCourses = new ArrayList<>();
 	}
 
 	public void setID(String iD) {
@@ -42,3 +52,37 @@ public class Student {
 	public  double getGrade() {
 		return Grade;
 	}
+	
+    public ArrayList<String> getstudentCourses() {
+        return studentCourses; //سيت وقيت لمواد الطالب 
+    }
+
+    public void setstudentCourses(ArrayList<String> studentCourses) {
+        this.studentCourses = studentCourses;
+    }
+    
+    public void addCourse(String courseName) {
+        this.studentCourses.add(courseName); //ميثود مساعد 
+    }
+    
+    public boolean isEnrolledIn(String courseName) {
+        for (String course : this.studentCourses) {
+            if (course.equals(courseName)) {
+                return true; //موجوده في الاري
+            }
+        }
+        return false; //غير موجوده في الاري
+    }
+    
+    public void applyBonus() {
+        this.Grade += 5; //ميثود البونس
+    }
+    
+    public String toString() {
+    
+        return "ID: " + this.ID + ", Name: " + this.Name + ", Grade: " + this.Grade + ", Courses: " + this.studentdCourses;
+    }
+
+    }
+    
+} 
