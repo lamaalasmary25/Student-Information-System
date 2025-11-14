@@ -4,85 +4,80 @@ package student;
 
 import java.util.ArrayList;
 
-
 public class Student {
-	private String ID;
-	private String Name;
-	private double Grade;
-	
-	private ArrayList<String>studentCourses;
-	
-	
-	
-	
-	public Student(String iD, String name) {
-		this.ID = iD;
-		this.Name = name;
-		this.Grade = 0;
-		this.studentCourses = new ArrayList<>();
+	private String ID;//H
+	private String Name;//H
+	private double Grade;// نحطها في الابن
+	private ArrayList<String> studentCourses;//L
+
+	public Student(ArrayList<String> studentCourses) {//L
+		this.studentCourses = studentCourses;
 	}
 
-	public Student(String iD, String name, double grade) {
+	public Student() {//H
 		this.ID = null;
 		this.Name = null;
 		this.Grade = 0;
+		this.studentCourses = new ArrayList<>(); 
+	}
+
+	public Student(String ID, String Name, double Grade) {//H
+		this.ID = ID;
+		this.Name = Name;
+		this.Grade = Grade;
 		this.studentCourses = new ArrayList<>();
 	}
 
-	public void setID(String iD) {
+	public void setID(String iD) {//H
 		this.ID = iD;
 	}
-	
-	public String getID() {
+
+	public String getID() {//H
 		return ID;
 	}
-	
-	public void setName(String name) {
+
+	public void setName(String name) {//H
 		this.Name = name;
 	}
-	
-	public String getName() {
+
+	public String getName() {//H
 		return Name;
 	}
 
-	public void setGrade(double grade) {
+	public void setGrade(double grade) {//H
 		this.Grade = grade;
 	}
 
-	public  double getGrade() {
+	public double getGrade() {//H
 		return Grade;
 	}
-	
-    public ArrayList<String> getstudentCourses() {
-        return studentCourses; //سيت وقيت لمواد الطالب 
-    }
 
-    public void setstudentCourses(ArrayList<String> studentCourses) {
-        this.studentCourses = studentCourses;
-    }
-    
-    public void addCourse(String courseName) {
-        this.studentCourses.add(courseName); //ميثود مساعد 
-    }
-    
-    public boolean isEnrolledIn(String courseName) {
-        for (String course : this.studentCourses) {
-            if (course.equals(courseName)) {
-                return true; //موجوده في الاري
-            }
-        }
-        return false; //غير موجوده في الاري
-    }
-    
-    public void applyBonus() {
-        this.Grade += 5; //ميثود البونس
-    }
-    
-    public String toString() {
-    
-        return "ID: " + this.ID + ", Name: " + this.Name + ", Grade: " + this.Grade + ", Courses: " + this.studentdCourses;
-    }
+	public ArrayList<String> getstudentCourses() {//L
+		return studentCourses; // سيت وقيت لمواد الطالب
+	}
 
-    }
-    
-} 
+	public void setstudentCourses(ArrayList<String> studentCourses) {//L
+		this.studentCourses = studentCourses;
+	}
+
+	public void addCourse(String courseName) {//L
+		this.studentCourses.add(courseName); // ميثود مساعد
+	}
+
+	public boolean isEnrolledIn(String courseName) {//L
+				return 	studentCourses.contains(courseName)	;		
+				}
+
+	public void applyBonus() {//L
+		this.Grade += 5; // ميثود البونس
+	}
+
+	public String toString() {//L
+
+		return "ID: " + this.ID +
+			   "\nName: " + this.Name +
+			   "\nGrade: " + this.Grade +
+			   "\nCourses: " + studentCourses;
+	}
+
+}
