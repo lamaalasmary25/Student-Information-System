@@ -1,0 +1,31 @@
+
+package project;
+
+public class project extends student {
+ public enum A{
+	 BACHELOR
+ }
+ private double grade;
+ private A type;
+ private ArrayListe<Double> grades;
+ public project(string ID, string Name, double grade, A type) {
+
+this.grade=grade;
+this.type=type;
+this.grades = new ArrayList<>();
+public void setGrade(double grade) {
+	this.grade=grade;
+}
+public double getGrade() {
+return grade;
+}
+public void setType(A type) {
+	this.type=type;
+}
+
+ public A getType() {
+ return type;
+}
+public ArryList<Double> getGrades(){
+	return grades;
+};
