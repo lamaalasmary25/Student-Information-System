@@ -1,31 +1,21 @@
-
-package project;
-
-public class project extends student {
- public enum A{
-	 BACHELOR
+package project; //A
+ enum type{DIPLOM,BACHELOR,MASTER,DOCTORATE} //A
+public class project extends student //A
  }
- private double grade;
- private A type;
- private ArrayListe<Double> grades;
- public project(string ID, string Name, double grade, A type) {
-
-this.grade=grade;
-this.type=type;
-this.grades = new ArrayList<>();
-public void setGrade(double grade) {
-	this.grade=grade;
-}
-public double getGrade() {
-return grade;
-}
-public void setType(A type) {
-	this.type=type;
-}
-
- public A getType() {
- return type;
-}
-public ArryList<Double> getGrades(){
-	return grades;
-};
+ 
+ private type type; //A
+ private double [] grades; //A
+ public project( A type, double[] grades) { //A
+super();//A
+this.type = type;//A
+this.grades = grades; //A
+	
+public project(String ID, String Name, double Grade, double Type,double Course);//A
+super(ID,Name,Grade,Type,Course); //A
+this.type = type;//A
+this.grades = grades; //A
+	
+	public String toString() { //A
+	    return super.toString() + //A
+	           "\nGrade: " + grade + //A
+	           "\nType: " + type; //A
