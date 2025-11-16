@@ -1,56 +1,72 @@
 package project;//A
 
-import java.util.ArrayList;//A
-
+import java.util.ArrayList;
 enum Type {DIPLOM, BACHELOR, MASTER, DOCTORATE} // A
 
 public class project extends Student {//A
 
-	private Type type;//A
-	private double[] grades;//A
+    private Type type;//A
+    private double[] grades;//A
 
-	public project() {//A
-		super();//A
-		// TODO Auto-generated constructor stub//A
-	}
+    public project() {//A
+        super();//A
+    }
 
-	public project(ArrayList<String> studentCourses) {//A
-		super(studentCourses);//A
-		// TODO Auto-generated constructor stub//A
-	}
+    public project(ArrayList<String> studentCourses) {//A
+        super(studentCourses);//A
+    }
 
-	public project(String ID, String Name, double Grade) {//A
-		super(ID, Name, Grade);//A
-		// TODO Auto-generated constructor stub//A
-	}
+    public project(String ID, String Name, double Grade) {//A
+        super(ID, Name, Grade);//A
+    }
 
-	public project(ArrayList<String> studentCourses, Type type, double[] grades) {//A
-		
-		super(studentCourses);//A
-		this.type = type;//A
-		this.grades = grades;//A
-	}
+    public project(ArrayList<String> studentCourses, Type type, double[] grades) {//A
+        super(studentCourses);//A
+        this.type = type;//A
+        this.grades = grades;//A
+    }
 
-	public Type getType() {//A
-		return type;//A
-	}
+    public Type getType() {//A
+        return type;//A
+    }
 
-	public void setType(Type type) {//A
-		this.type = type;//A
-	}
+    public void setType(Type type) {//A
+        this.type = type;//A
+    }
 
-	public double[] getGrades() {//A
-		return grades;//A
-	}
+    public double[] getGrades() {//A
+        return grades;//A
+    }
 
-	public void setGrades(double[] grades) {//A
-		this.grades = grades;//A
-	}
+    public void setGrades(double[] grades) {//A
+        this.grades = grades;//A
+    }
 
+    //  Array (2D)//A
+    private double[][] grades2D;//
 
-	
-	
-	public String toString() {//A
+    
+    public void setGrades2D(double[][] grades2D) {//a
+        this.grades2D = grades2D;//A
+    }
+
+    
+    public double[][] getGrades2D() {//A
+        return grades2D;//A
+    }
+
+    public void addGrade2D(int courseIndex, double newGrade) {//A
+        double[] oldRow = grades2D[courseIndex];//A
+
+        double[] newRow = new double[oldRow.length + 1];//A
+        for (int i = 0; i < oldRow.length; i++) {//A
+            newRow[i] = oldRow[i];//A
+        }
+
+        newRow[newRow.length - 1] = newGrade;//A
+        grades2D[courseIndex] = newRow;//A
+    }
+
+    public String toString() {//A
 		return super.toString() + "\ngrades: " + grades + "\ntype: " + type;//A
-	}
-}
+    }
