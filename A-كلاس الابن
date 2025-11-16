@@ -1,21 +1,56 @@
-package project; //A
- enum type{DIPLOM,BACHELOR,MASTER,DOCTORATE} //A
-public class project extends student //A
- }
- 
- private type type; //A
- private double [] grades; //A
- public project( A type, double[] grades) { //A
-super();//A
-this.type = type;//A
-this.grades = grades; //A
+package project;//A
+
+import java.util.ArrayList;//A
+
+enum Type {DIPLOM, BACHELOR, MASTER, DOCTORATE} // A
+
+public class project extends Student {//A
+
+	private Type type;//A
+	private double[] grades;//A
+
+	public project() {//A
+		super();//A
+		// TODO Auto-generated constructor stub//A
+	}
+
+	public project(ArrayList<String> studentCourses) {//A
+		super(studentCourses);//A
+		// TODO Auto-generated constructor stub//A
+	}
+
+	public project(String ID, String Name, double Grade) {//A
+		super(ID, Name, Grade);//A
+		// TODO Auto-generated constructor stub//A
+	}
+
+	public project(ArrayList<String> studentCourses, Type type, double[] grades) {//A
+		
+		super(studentCourses);//A
+		this.type = type;//A
+		this.grades = grades;//A
+	}
+
+	public Type getType() {//A
+		return type;//A
+	}
+
+	public void setType(Type type) {//A
+		this.type = type;//A
+	}
+
+	public double[] getGrades() {//A
+		return grades;//A
+	}
+
+	public void setGrades(double[] grades) {//A
+		this.grades = grades;//A
+	}
+
+
 	
-public project(String ID, String Name, double Grade, double Type,double Course);//A
-super(ID,Name,Grade,Type,Course); //A
-this.type = type;//A
-this.grades = grades; //A
 	
-	public String toString() { //A
-	    return super.toString() + //A
-	           "\nGrade: " + grade + //A
-	           "\nType: " + type; //A
+	public String toString() {//A
+		return super.toString() + "\ngrades: " + grades + "\ntype: " + type;//A
+	}
+}
