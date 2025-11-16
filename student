@@ -1,27 +1,32 @@
 package student;
 
 
+
 import java.util.ArrayList;
 
 public class Student {
 	private String ID;//H
 	private String Name;//H
 	private ArrayList<String> Courses;//L
+	private Mentor mentor;//L
 
 	public Student(ArrayList<String> Courses) {//L
 		this.Courses = Courses;
+		this.mentor = null;//L
 	}
 
 	public Student() {//H
 		this.ID = null;
 		this.Name = null;
 		this.Courses = new ArrayList<>(); 
+		this.mentor = null; //L
 	}
 
 	public Student(String ID, String Name) {//H
 		this.ID = ID;
 		this.Name = Name;
 		this.Courses = new ArrayList<>();
+		this.mentor = null;//L
 	}
 
 	public void setID(String iD) {//H
@@ -39,8 +44,8 @@ public class Student {
 	public String getName() {//H
 		return Name;
 	}
-
-
+	
+	
 	
 	public ArrayList<String> getCourses() {//L
 		return Courses; 
@@ -53,14 +58,34 @@ public class Student {
 	public void addCourse(String courseName) {//L
 		this.Courses.add(courseName);  
 	}
+	
+	public void setMentor(Mentor mentor) {//L
+	    this.mentor = mentor;
+	}
+	
+	public Mentor getMentor() {
+	     return mentor;
+	}
 
 
 
 	public String toString() {//L
+	
+	 String mentorInfo; 
+	    
+	    if (mentor != null) {
+	        mentorInfo = mentor.toString(); 
+	    } else {
+	        mentorInfo = "No Mentor Assigned";
+	    }
+	
 
 		return "ID: " + this.ID +
 			   "\nName: " + this.Name +
-			   "\nCourses: " + Courses;
+			   "\nCourses: " + Courses +
+			   "\nMentor: " + mentorInfo;
+			   
 	}
 
 }
+
