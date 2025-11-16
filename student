@@ -1,31 +1,27 @@
 package student;
 
-//enum s{DIPLOM,BACHELOR,MASTER,DOCTORATE}//في كلاس الابن 
 
 import java.util.ArrayList;
 
 public class Student {
 	private String ID;//H
 	private String Name;//H
-	private double Grade;// نحطها في الابن
-	private ArrayList<String> studentCourses;//L
+	private ArrayList<String> Courses;//L
 
-	public Student(ArrayList<String> studentCourses) {//L
-		this.studentCourses = studentCourses;
+	public Student(ArrayList<String> Courses) {//L
+		this.Courses = Courses;
 	}
 
 	public Student() {//H
 		this.ID = null;
 		this.Name = null;
-		this.Grade = 0;
-		this.studentCourses = new ArrayList<>(); 
+		this.Courses = new ArrayList<>(); 
 	}
 
-	public Student(String ID, String Name, double Grade) {//H
+	public Student(String ID, String Name) {//H
 		this.ID = ID;
 		this.Name = Name;
-		this.Grade = Grade;
-		this.studentCourses = new ArrayList<>();
+		this.Courses = new ArrayList<>();
 	}
 
 	public void setID(String iD) {//H
@@ -44,40 +40,27 @@ public class Student {
 		return Name;
 	}
 
-	public void setGrade(double grade) {//H
-		this.Grade = grade;
+
+	
+	public ArrayList<String> getCourses() {//L
+		return Courses; 
 	}
 
-	public double getGrade() {//H
-		return Grade;
-	}
-
-	public ArrayList<String> getstudentCourses() {//L
-		return studentCourses; // سيت وقيت لمواد الطالب
-	}
-
-	public void setstudentCourses(ArrayList<String> studentCourses) {//L
-		this.studentCourses = studentCourses;
+	public void setCourses(ArrayList<String> Courses) {//L
+		this.Courses = Courses;
 	}
 
 	public void addCourse(String courseName) {//L
-		this.studentCourses.add(courseName); // ميثود مساعد
+		this.Courses.add(courseName);  
 	}
 
-	public boolean isEnrolledIn(String courseName) {//L
-				return 	studentCourses.contains(courseName)	;		
-				}
 
-	public void applyBonus() {//L
-		this.Grade += 5; // ميثود البونس
-	}
 
 	public String toString() {//L
 
 		return "ID: " + this.ID +
 			   "\nName: " + this.Name +
-			   "\nGrade: " + this.Grade +
-			   "\nCourses: " + studentCourses;
+			   "\nCourses: " + Courses;
 	}
 
 }
