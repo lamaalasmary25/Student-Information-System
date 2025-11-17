@@ -70,3 +70,52 @@ public class project extends Student {//A
     public String toString() {//A
 		return super.toString() + "\ngrades: " + grades + "\ntype: " + type;//A
     }
+package project;
+
+import java.util.Scanner;
+
+// enum type (already exists)
+enum type { DIPLOMA, BACHELOR, MASTER, DOCTORATE }
+
+public class Project extends Student {
+
+    private type type;  // نوع الدراسة
+    private double[][] grades;  // F - مصفوفة درجات ثنائية البعد
+
+    // Constructor
+    public Project(String ID, String Name, double Grade, type type, int coursesCount, int examsPerCourse) {
+        super(ID, Name, Grade);
+        this.type = type;
+
+        grades = new double[coursesCount][examsPerCourse]; // F - إنشاء المصفوفة
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Enter grades for student: " + Name); // F
+
+        // F - Loop to fill grades from user
+        for (int i = 0; i < coursesCount; i++) {
+            for (int j = 0; j < examsPerCourse; j++) {
+                System.out.print("Enter grade for course " + (i + 1) + " exam " + (j + 1) + ": ");
+                grades[i][j] = input.nextDouble();
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        String result = super.toString() +
+                "\nType: " + type +
+                "\nGrades: \n";  // F
+
+        // F - طباعة المصفوفة
+        for (int i = 0; i < grades.length; i++) {
+            result += "Course " + (i + 1) + ": ";
+            for (int j = 0; j < grades[i].length; j++) {
+                result += grades[i][j] + " ";
+            }
+            result += "\n";
+        }
+        return result;
+    }
+}
