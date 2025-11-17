@@ -1,91 +1,61 @@
 package student;
 
-
-
 import java.util.ArrayList;
 
 public class Student {
-	private String ID;//H
-	private String Name;//H
-	private ArrayList<String> Courses;//L
-	private Mentor mentor;//L
 
-	public Student(ArrayList<String> Courses) {//L
-		this.Courses = Courses;
-		this.mentor = null;//L
-	}
+	    private String ID;//H
+	    private String Name;//H
+	    private ArrayList<String> Courses;//L
+	    private Mentor mentor;//H
 
-	public Student() {//H
-		this.ID = null;
-		this.Name = null;
-		this.Courses = new ArrayList<>(); 
-		this.mentor = null; //L
-	}
-
-	public Student(String ID, String Name) {//H
-		this.ID = ID;
-		this.Name = Name;
-		this.Courses = new ArrayList<>();
-		this.mentor = null;//L
-	}
-
-	public void setID(String iD) {//H
-		this.ID = iD;
-	}
-
-	public String getID() {//H
-		return ID;
-	}
-
-	public void setName(String name) {//H
-		this.Name = name;
-	}
-
-	public String getName() {//H
-		return Name;
-	}
-	
-	
-	
-	public ArrayList<String> getCourses() {//L
-		return Courses; 
-	}
-
-	public void setCourses(ArrayList<String> Courses) {//L
-		this.Courses = Courses;
-	}
-
-	public void addCourse(String courseName) {//L
-		this.Courses.add(courseName);  
-	}
-	
-	public void setMentor(Mentor mentor) {//L
-	    this.mentor = mentor;
-	}
-	
-	public Mentor getMentor() {
-	     return mentor;
-	}
-
-
-
-	public String toString() {//L
-	
-	 String mentorInfo; 
-	    
-	    if (mentor != null) {
-	        mentorInfo = mentor.toString(); 
-	    } else {
-	        mentorInfo = "No Mentor Assigned";
+	    public Student() {//H
+	        this.ID = null;
+	        this.Name = null;
+	        this.Courses = new ArrayList<>();
+	        this.mentor = null;
 	    }
-	
 
-		return "ID: " + this.ID +
-			   "\nName: " + this.Name +
-			   "\nCourses: " + Courses +
-			   "\nMentor: " + mentorInfo;
-			   
+	    public Student(String ID, String Name, Mentor mentor) {//H
+	        this.ID = ID;
+	        this.Name = Name;
+	        this.Courses = new ArrayList<>();
+	        this.mentor = mentor;
+	    }
+
+	    public void setID(String iD) { //H
+	    	this.ID = iD; }
+	    
+	    public String getID() {//H
+	    	return ID; }
+	    
+
+	    public void setName(String name) {//H
+	    	this.Name = name; }
+	    
+	    public String getName() {//H
+	    	return Name; }
+	    
+
+	    public ArrayList<String> getCourses() {//L
+	    	return Courses; }
+	    
+	    public void addCourse(String courseName) {//L
+	    	this.Courses.add(courseName); }
+	    
+
+	    public void setMentor(Mentor mentor) {//L
+	    	this.mentor = mentor; }
+	    
+	    public Mentor getMentor() {//L
+	    	return mentor; }
+	    
+
+	    @Override
+	    public String toString() {//H,L
+	        return "ID: " + ID +
+	               "\nName: " + Name +
+	               "\nCourses: " + Courses +
+	               ((mentor != null) ? "\nMentor: " + mentor : "");
+	    }
 	}
-
-}
-
