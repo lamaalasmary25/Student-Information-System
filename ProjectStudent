@@ -54,3 +54,92 @@ public class ProjectStudent extends Student {//A
 				"\nType: " + type;
 	}
 }
+package student;  //F
+
+import java.util.Arrays;
+
+enum Type {
+    DIPLOM, BACHELOR, MASTER, DOCTORATE
+}
+
+public class ProjectStudent extends Student {//F
+
+    private Type type;
+    private double[][] grades;
+
+    public ProjectStudent() {
+        super();
+    }
+
+    public ProjectStudent(String ID, String Name, Mentor mentor, Type type, double[][] grades) {//F
+        super(ID, Name, mentor);
+        this.type = type;
+        this.grades = grades;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    public Type getType() {
+        return type;
+    }
+
+    public void setGrades(double[][] grades) {
+        this.grades = grades;
+    }
+
+    public double[][] getGrades() {
+        return grades;
+    }
+
+    public void addGrade(int courseIndex, double newGrade) {
+        if (grades[courseIndex] == null) {
+            grades[courseIndex] = new double[]{newGrade};
+        } else {
+            double[] oldRow = grades[courseIndex];
+            double[] newRow = Arrays.copyOf(oldRow, oldRow.length + 1);
+            newRow[newRow.length - 1] = newGrade;
+            grades[courseIndex] = newRow;
+        }
+    }
+
+    // ------------------- Sorting & Searching -------------------
+    public void sortCourseGrades(int courseIndex) {
+        if (grades[courseIndex] != null) {
+            Arrays.sort(grades[courseIndex]);
+        }
+    }
+
+    public void sortAllGrades() {
+        for (double[] row : grades) {
+            if (row != null) {
+                Arrays.sort(row);
+            }
+        }
+    }
+
+    public boolean searchGrade(int courseIndex, double target) {
+        if (grades[courseIndex] == null) return false;
+
+        for (double g : grades[courseIndex]) {
+            if (g == target) return true;
+        }
+        return false;
+    }
+
+    public int binarySearchGrade(int courseIndex, double target) {
+        if (grades[courseIndex] == null) return -1;
+
+        Arrays.sort(grades[courseIndex]);
+        return Arrays.binarySearch(grades[courseIndex], target);
+    }
+
+    @Override //F
+    public String toString() {
+        return super.toString() +
+                "\nGrades: " + Arrays.deepToString(grades) +
+                "\nType: " + type;
+    }
+}
+
