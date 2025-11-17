@@ -1,0 +1,56 @@
+package student;
+
+import java.util.Arrays;
+
+enum Type {
+	DIPLOM, BACHELOR, MASTER, DOCTORATE }//H
+
+public class ProjectStudent extends Student {//A
+
+	private Type type;//A
+	private double[][] grades;//A
+
+	public ProjectStudent() {//A
+		super();
+	}
+
+	public ProjectStudent(String ID, String Name, Mentor mentor, Type type, double[][] grades) {//A
+		super(ID, Name, mentor);
+		this.type = type;
+		this.grades = grades;
+	}
+
+	public void setType(Type type) {//A
+		this.type = type;
+	}
+
+	Type getType() {//A
+		return type;
+	}
+
+	public void setGrades(double[][] grades) {//A
+		this.grades = grades;
+	}
+
+	public double[][] getGrades() {//A
+		return grades;
+	}
+
+	public void addGrade(int courseIndex, double newGrade) {// A
+		if (grades[courseIndex] == null) {
+			grades[courseIndex] = new double[] { newGrade };
+		} else {
+			double[] oldRow = grades[courseIndex];
+			double[] newRow = Arrays.copyOf(oldRow, oldRow.length + 1);
+			newRow[newRow.length - 1] = newGrade;
+			grades[courseIndex] = newRow;
+		}
+	}
+
+	@Override
+	public String toString() {//H
+		return super.toString() +
+				"\nGrades: " + Arrays.deepToString(grades) +
+				"\nType: " + type;
+	}
+}
