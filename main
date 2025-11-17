@@ -1,77 +1,57 @@
 package student;
-//H
+
 import java.util.Scanner;
 
 public class Testoop {
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		Student s = new Student();
+	    public static void main(String[] args) {
+	        Scanner keyboard = new Scanner(System.in);
 
-		Scanner keyboard = new Scanner(System.in);
+	        ProjectStudent s1 = new ProjectStudent(); //H
 
-		System.out.println("Enter Your ID number :");
-		s.setID(keyboard.nextLine());
+	        System.out.println("Enter Your ID number:");//H
+	        s1.setID(keyboard.nextLine());
 
-		System.out.println("Enter Your Name :");
-		s.setName(keyboard.nextLine());
+	        System.out.println("Enter Your Name:");//H
+	        s1.setName(keyboard.nextLine());
 
-		System.out.println("How many courses :");
-		int numCourses = keyboard.nextInt();
-		keyboard.nextLine();
-		
-		for (int i = 0; i < numCourses; i++) {
-			System.out.println("Enter course " + (i + 1) + " :");
-			String course = keyboard.nextLine();
-			s.addCourse(course);
+	        System.out.println("Enter Student Type (DIPLOM, BACHELOR, MASTER, DOCTORATE):");//H
+	        s1.setType(Type.valueOf(keyboard.nextLine().toUpperCase()));
 
-		}
+	        System.out.println("How many courses:");//H
+	        int numCourses = keyboard.nextInt();
+	        keyboard.nextLine();
 
-		System.out.println(s.toString());
+	        s1.setGrades(new double[numCourses][]); //H
+	        for (int i = 0; i < numCourses; i++) {
+	            System.out.println("Enter course " + (i + 1) + ":");
+	            String course = keyboard.nextLine();
+	            s1.addCourse(course);
 
+	            System.out.println("How many grades for " + course + "?"); 
+	            int numGrades = keyboard.nextInt();
+	            keyboard.nextLine();
+
+	            for (int j = 0; j < numGrades; j++) {
+	                System.out.println("Enter grade " + (j + 1) + ":");
+	                double grade = keyboard.nextDouble();
+	                keyboard.nextLine();
+	                s1.addGrade(i, grade);
+	            }
+	        }
+
+	        System.out.println("Enter Mentor Name:");//H
+	        String mentorName = keyboard.nextLine();
+	        
+	        System.out.println("Enter Mentor Department:");//H
+	        String mentorDept = keyboard.nextLine();
+	        
+	        Mentor mentor = new Mentor(mentorName, mentorDept);//H
+
+	        s1.setMentor(mentor);//H 
+
+	        System.out.println("\n--- Student Info ---");//H
+	        System.out.println(s1);
+	    }
 	}
 
-}
-// F 
-
-package project;
-
-import java.util.Scanner;
-
-public class MainF {
-
-    public static void main(String[] args) {
-        
-        Scanner input = new Scanner(System.in);
-
-        
-        project obj = new project();
-        
-        System.out.print("Enter number of courses: ");
-        int courseCount = input.nextInt();
-        
-       
-        double[][] grades2D = new double[courseCount][];
-        
-        
-        for (int i = 0; i < courseCount; i++) {
-            
-            System.out.print("Enter number of grades for course " + (i+1) + ": ");
-            int gradeCount = input.nextInt();
-            
-            grades2D[i] = new double[gradeCount];
-            
-            for (int j = 0; j < gradeCount; j++) {
-                System.out.print("Enter grade #" + (j+1) + ": ");
-                grades2D[i][j] = input.nextDouble();
-            }
-        }
-        
-      
-        obj.setGrades2D(grades2D);
-
-       
-        System.out.println("\n====== Student Project Info ======");
-        System.out.println(obj.toString());
-    }
-}
