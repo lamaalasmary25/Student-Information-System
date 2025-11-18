@@ -40,8 +40,14 @@ public class Testoop {
 	            }
 	        }
 
-	        System.out.println("Enter Mentor Name:");//H
-	        String mentorName = keyboard.nextLine();
+System.out.println("Enter Mentor Name:");//H
+String mentorName = keyboard.nextLine();
+
+System.out.println("Enter Mentor Department:");
+String mentorDept = keyboard.nextLine();
+
+Mentor mentor = new Mentor(mentorName, mentorDept);
+s1.setMentor(mentor);
 	        
 // ---- Sorting (sort grades of first course) ----
 s1.sortGrades(0);
