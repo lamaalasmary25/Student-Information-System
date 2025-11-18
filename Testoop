@@ -59,3 +59,16 @@ System.out.println(found ? "Grade found!" : "Grade NOT found!");
 	        System.out.println(s1);
 	    }
 	}
+
+
+double[][] grades = {//F
+    {90, 85},
+    {88, 92, 79}
+};
+
+project p = new project();
+p.setGrades2D(grades);
+
+double total = p.sumGradesRecursive(grades, 0, 0);
+
+System.out.println("Total Grades = " + total);
