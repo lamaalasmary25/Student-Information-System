@@ -64,3 +64,16 @@ public boolean hasGrade(int i, double g) {//F
 				"\nType: " + type;
 	}
 }
+//F
+public double sumGradesRecursive(double[][] arr, int row, int col) {//F
+
+    if (row == arr.length) { 
+        return 0; 
+    }
+
+    if (col == arr[row].length) { 
+        return sumGradesRecursive(arr, row + 1, 0);
+    }
+
+    return arr[row][col] + sumGradesRecursive(arr, row, col + 1);
+}
