@@ -49,7 +49,12 @@ public class Testoop {
 	        Mentor mentor = new Mentor(mentorName, mentorDept);//H
 
 	        s1.setMentor(mentor);//H 
+// ---- Sorting (sort grades of first course) ----
+s1.sortGrades(0);//H
 
+// ---- Searching (check if grade 100 exists in first course) ----
+boolean found = s1.hasGrade(0, 100);//H
+System.out.println(found ? "Grade found!" : "Grade NOT found!");
 	        System.out.println("\n--- Student Info ---");//H
 	        System.out.println(s1);
 	    }
