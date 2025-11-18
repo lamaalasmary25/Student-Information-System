@@ -51,11 +51,14 @@ boolean found = s1.hasGrade(0, 100);
 System.out.println(found ? "Grade found!" : "Grade NOT found!");
 
 // ---- Recursion: Sum all grades ----
-double total = s1.sumGradesRecursive(s1.getGrades(), 0, 0);//f
+double total = s1.sumGradesRecursive(s1.getGrades(), 0, 0);
 System.out.println("Total Grades (Recursive): " + total);
 
-System.out.println("\n--- Student Info ---");//h
-System.out.println(s1);d!");
+System.out.println("\n--- Student Info ---");
+System.out.println(s1);
+
+// Print total inside student info block
+System.out.println("Total Grades: " + total);
 
 
 	    }
