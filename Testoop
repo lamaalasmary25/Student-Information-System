@@ -4,68 +4,75 @@ import java.util.Scanner;
 
 public class Testoop {
 
-	    public static void main(String[] args) {
-	        Scanner keyboard = new Scanner(System.in);
+	public static void main(String[] args) {
 
-	        ProjectStudent s1 = new ProjectStudent(); //H
+		Scanner keyboard = new Scanner(System.in);
 
-	        System.out.println("Enter Your ID number:");//H
-	        s1.setID(keyboard.nextLine());
+		// H إنشاء طالب جديد
+		ProjectStudent s1 = new ProjectStudent();
 
-	        System.out.println("Enter Your Name:");//H
-	        s1.setName(keyboard.nextLine());
+		// إدخال بيانات الطالب H
+		System.out.print("Enter Your ID number: "); // إدخال رقم الهوية
+		s1.setID(keyboard.nextLine());
 
-	        System.out.println("Enter Student Type (DIPLOM, BACHELOR, MASTER, DOCTORATE):");//H
-	        s1.setType(Type.valueOf(keyboard.nextLine().toUpperCase()));
+		System.out.print("Enter Your Name: "); // إدخال الاسم
+		s1.setName(keyboard.nextLine());
 
-	        System.out.println("How many courses:");//H
-	        int numCourses = keyboard.nextInt();
-	        keyboard.nextLine();
+		System.out.print("Enter Student Type (DIPLOM, BACHELOR, MASTER, DOCTORATE): "); // إدخال النوع
+		s1.setType(Type.valueOf(keyboard.nextLine().toUpperCase()));
 
-	        s1.setGrades(new double[numCourses][]); //H
-	        for (int i = 0; i < numCourses; i++) {
-	            System.out.println("Enter course " + (i + 1) + ":");
-	            String course = keyboard.nextLine();
-	            s1.addCourse(course);
+		// H إدخال الكورسات والدرجات
+		System.out.print("How many courses: "); // عدد الكورسات
+		int numCourses = keyboard.nextInt();
+		keyboard.nextLine();
 
-	            System.out.println("How many grades for " + course + "?"); 
-	            int numGrades = keyboard.nextInt();
-	            keyboard.nextLine();
+		s1.setGrades(new double[numCourses][]); // إنشاء مصفوفة الدرجات
 
-	            for (int j = 0; j < numGrades; j++) {
-	                System.out.println("Enter grade " + (j + 1) + ":");
-	                double grade = keyboard.nextDouble();
-	                keyboard.nextLine();
-	                s1.addGrade(i, grade);
-	            }
-	        }
+		for (int i = 0; i < numCourses; i++) {
+			System.out.print("Enter course " + (i + 1) + ": "); // اسم الكورس
+			String course = keyboard.nextLine();
+			s1.addCourse(course);
 
-System.out.println("Enter Mentor Name:");//H
-String mentorName = keyboard.nextLine();
+			System.out.print("How many grades for " + course + "? "); // عدد الدرجات لكل كورس
+			int numGrades = keyboard.nextInt();
+			keyboard.nextLine();
 
-System.out.println("Enter Mentor Department:");
-String mentorDept = keyboard.nextLine();
+			for (int j = 0; j < numGrades; j++) {
+				System.out.print("Enter grade " + (j + 1) + ": "); // إدخال الدرجة
+				double grade = keyboard.nextDouble();
+				keyboard.nextLine();
+				s1.addGrade(i, grade);
+			}
+		}
 
-Mentor mentor = new Mentor(mentorName, mentorDept);
-s1.setMentor(mentor);
-	        
-// ---- Sorting (sort grades of first course) ----
-s1.sortGrades(0);
+		// إدخال بيانات المشرف H
+		System.out.print("Enter Mentor Name: "); // اسم المشرف
+		String mentorName = keyboard.nextLine();
 
-// ---- Searching (check if grade 100 exists in first course) ----
-boolean found = s1.hasGrade(0, 100);
-System.out.println(found ? "Grade found!" : "Grade NOT found!");
+		System.out.print("Enter Mentor Department: "); // قسم المشرف
+		String mentorDept = keyboard.nextLine();
 
-// ---- Recursion: Sum all grades ----
-double total = s1.sumGradesRecursive(s1.getGrades(), 0, 0);
-System.out.println("Total Grades (Recursive): " + total);
+		s1.setMentor(new Mentor(mentorName, mentorDept));
 
-System.out.println("\n--- Student Info ---");
-System.out.println(s1);
+		// استخدام الميثودات H
+		for (int i = 0; i < numCourses; i++) {
+			s1.sortGrades(i); // ترتيب درجات كل كورس
+		}
 
-// Print total inside student info block
-System.out.println("Total Grades: " + total);
+		double total = s1.sumGrades(s1.getGrades(), 0, 0); // مجموع الدرجات
 
+		// H طباعة بيانات الطالب
+		System.out.println("\n   Student Info : ");
+		System.out.println(s1);
 
-	    }
+		// تحقق من وجود الدرجة 100 في جميع الكورسات H
+		for (int i = 0; i < s1.getCourses().size(); i++) {
+			String courseName = s1.getCourses().get(i);
+			boolean found = s1.hasGrade(i, 100); // تحقق من الدرجة
+			System.out.println("Grade 100 found in course " +
+			courseName + "? " + (found ? "Yes" : "No"));
+		}
+
+		System.out.println("Total Grades: " + total); // F طباعة مجموع الدرجات
 	}
+}
