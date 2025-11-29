@@ -2,84 +2,100 @@ package student;
 
 import java.util.Arrays;
 
-enum Type {
-    DIPLOM, BACHELOR, MASTER, DOCTORATE
-}
+enum Type {//H
+	    DIPLOM, BACHELOR, MASTER, DOCTORATE
+	}
 
-public class ProjectStudent extends Student {
+	public class ProjectStudent extends Student { 
+	    private Type type;         //  A نوع الطالب
+	    private double[][] grades; // درجات الكورسات A
 
-    private Type type;
-    private double[][] grades;
+	    // Constructors A
+	    public ProjectStudent() {
+	        super();
+	    }
 
-    public ProjectStudent() {
-        super();
-    }
+	    // Constructors A
+	    public ProjectStudent(String ID, String Name, Mentor mentor, Type type, double[][] grades) {
+	        super(ID, Name, mentor);
+	        this.type = type;
+	        this.grades = grades;
+	    }
 
-    public ProjectStudent(String ID, String Name, Mentor mentor, Type type, double[][] grades) {
-        super(ID, Name, mentor);
-        this.type = type;
-        this.grades = grades;
-    }
+	    //Setter / Getter A
+	    public void setType(Type type) {
+	    	this.type = type;
+	    }
+	    
+	    //Setter / Getter A
+	    public Type getType() {
+	    	return type; 
+	    }
 
-    public void setType(Type type) {
-        this.type = type;
-    }
+	    //Setter / Getter A
+	    public void setGrades(double[][] grades) {
+	    	this.grades = grades; 
+	    }
+	    
+	    //Setter / Getter A
+	    public double[][] getGrades() {
+	    	return grades;
+	    }
 
-    Type getType() {
-        return type;
-    }
+	    // Methods A,H
+	    // إضافة درجة للكورس المحدد
+	    public void addGrade(int courseIndex, double newGrade) { 
+	        if (grades == null || courseIndex < 0 || courseIndex >= grades.length)
+	        	return;
 
-    public void setGrades(double[][] grades) {
-        this.grades = grades;
-    }
+	        if (grades[courseIndex] == null) {
+	            grades[courseIndex] = new double[]{newGrade};
+	            return;
+	        }
+	        grades[courseIndex] = Arrays.copyOf(grades[courseIndex], grades[courseIndex].length + 1);
+	        grades[courseIndex][grades[courseIndex].length - 1] = newGrade;
+	    }
 
-    public double[][] getGrades() {
-        return grades;
-    }
+	    // Methods H,F
+	    // التحقق من وجود الدرجة المحددة في الكورس
+	    public boolean hasGrade(int courseIndex, double target) {
+	        if (grades == null || courseIndex < 0 || courseIndex >=
+	        		grades.length || grades[courseIndex] == null)
+	            return false;
 
-    public void addGrade(int courseIndex, double newGrade) {
-        if (grades[courseIndex] == null) {
-            grades[courseIndex] = new double[]{newGrade};
-        } else {
-            double[] oldRow = grades[courseIndex];
-            double[] newRow = Arrays.copyOf(oldRow, oldRow.length + 1);
-            newRow[newRow.length - 1] = newGrade;
-            grades[courseIndex] = newRow;
-        }
-    }
+	        for (double g : grades[courseIndex])
+	            if (g == target) return true;
 
-    // ---- Sorting ----
-    public void sortGrades(int i) {
-        if (grades[i] != null) Arrays.sort(grades[i]);
-    }
+	        return false;
+	    }
 
-    // ---- Searching ----
-    public boolean hasGrade(int i, double target) {
-        if (grades[i] == null) return false;
-
-        for (double g : grades[i]) {
-            if (g == target) return true;
-        }
-        return false;
-    }
-
-    // ---- Recursion ----
-    public double sumGradesRecursive(double[][] arr, int row, int col) {
-        if (row == arr.length) return 0;
-
-        if (arr[row] == null || arr[row].length == 0)
-            return sumGradesRecursive(arr, row + 1, 0);
-
-        if (col == arr[row].length)
-            return sumGradesRecursive(arr, row + 1, 0);
-
-        return arr[row][col] + sumGradesRecursive(arr, row, col + 1);
-    }
-
-    @Override
-    public String toString() {
-        return super.toString() +
-                "\nGrades: " + Arrays.deepToString(grades) +
-                "\nType: " + type;
-    }
-}
+	    // Methods H,A
+		// ترتب درجات الكورس المحدد تصاعديا
+	    public void sortGrades(int courseIndex) { 
+	        if (grades != null && courseIndex >= 0 && courseIndex <
+	        		grades.length && grades[courseIndex] != null)
+	            Arrays.sort(grades[courseIndex]);
+	    }
+	    
+	    // Methods F
+	    // جمع جميع الدرجات بستخدام الريكرجن 
+	    public double sumGrades(double[][] arr, int row, int col) { 
+	        if (row >= arr.length) 
+	        	return 0;
+	        
+	        if (arr[row] == null || col >= arr[row].length) 
+	        	return sumGrades(arr, row + 1, 0);
+	        
+	        return arr[row][col] + sumGrades(arr, row, col + 1);
+	    }
+	    
+	    // Methods H
+	    @Override
+	    public String toString() {
+	        return super.toString() +
+	               "\nType: " + type +
+	               "\nGrades: " + Arrays.deepToString(grades);
+	    }
+	}
+	
+	
