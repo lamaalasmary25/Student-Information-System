@@ -2,6 +2,11 @@ package student;
 
 import java.util.Scanner;
 
+
+
+import java.io.IOException; //L
+import java.io.FileNotFoundException
+
 public class Testoop {
 
 	public static void main(String[] args) {
@@ -74,5 +79,14 @@ public class Testoop {
 		}
 
 		System.out.println("Total Grades: " + total); // F طباعة مجموع الدرجات
+	
+	try {
+	
+	
+	} catch (IOException e) {
+	System.out.println("Error saving file: " + e.getMessage());
+	}
+	
+	
 	}
 }
