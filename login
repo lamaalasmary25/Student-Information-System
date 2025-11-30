@@ -7,13 +7,13 @@ public class Login {
     public boolean login() {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter username: ");//يطلب ادخال اسم المستخدم
+        System.out.print("Enter username: ");//ادخال اسم المستخدم
         String username = scanner.nextLine();
 
-        System.out.print("Enter password: ");//يطلب ادخال كلمه السر
+        System.out.print("Enter password: ");//ادخال كلمه السر
         String password = scanner.nextLine();
 
-        if (username.equals(correctUsername) && password.equals(correctPassword)) {//هنا يتحقق اذا اسم المستخدم وكلمه السر صحيحه ام خطأه
+        if (username.equals(correctUsername) && password.equals(correctPassword)) {// يتحقق اذا اسم المستخدم وكلمه السر صحيحه ام خطأه
             System.out.println("Loing successful");//يطبعها اذا كان تسجيل الدخول ناجح
             return true;
         } else {
