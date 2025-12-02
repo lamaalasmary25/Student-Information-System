@@ -81,7 +81,41 @@ public class Testoop {
 		System.out.println("Total Grades: " + total); // F طباعة مجموع الدرجات
 	
 	try {
-	
+	// إنشاء ملف
+    java.io.File file = new java.io.File("StudentInfo.txt");
+
+    // كاتب الملف
+    java.io.FileWriter writer = new java.io.FileWriter(file);
+
+    // كتابة بيانات الطالب داخل الملف
+    writer.write("Student Information:\n");
+    writer.write("ID: " + s1.getID() + "\n");
+    writer.write("Name: " + s1.getName() + "\n");
+    writer.write("Type: " + s1.getType() + "\n");
+    writer.write("Mentor: " + s1.getMentor() + "\n\n");
+
+    writer.write("Courses and Grades:\n");
+    for (int i = 0; i < s1.getCourses().size(); i++) {
+        writer.write("Course: " + s1.getCourses().get(i) + " → ");
+        double[] g = s1.getGrades()[i];
+        for (double grade : g) writer.write(grade + " ");
+        writer.write("\n");
+    }
+
+    writer.close();
+    System.out.println("File saved successfully!");
+
+    // قراءة الملف بعد الحفظ
+    System.out.println("\nReading file content:\n");
+
+    java.util.Scanner fileReader = new java.util.Scanner(file);
+
+    while (fileReader.hasNextLine()) {
+        System.out.println(fileReader.nextLine());
+    }
+
+    fileReader.close();
+
 	
 	} catch (IOException e) {
 	System.out.println("Error saving file: " + e.getMessage());
