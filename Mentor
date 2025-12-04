@@ -1,48 +1,43 @@
 package student;
 
 public class Mentor {// L
+	private String name; // اسم المشرف
+	private String department; // قسم المشرف
 
-	private String name; //اسم المشرف 
-	private String department; //قسم المشرف
-
-	// Constructors
+	// Constructor 
 	public Mentor(String name, String department) {
 		this.name = name;
 		this.department = department;
 	}
 
-	// Constructors
+	// Constructor 
 	public Mentor() {
 		this.name = null;
 		this.department = null;
 	}
-	
-    //Setter / Getter 
+
+	// Setter  Getter 
 	public void setName(String name) {
 		this.name = name;
 	}
 
-    //Setter / Getter 
 	public String getName() {
 		return name;
 	}
 
-    //Setter / Getter 
+	// Setter  Getter 
 	public void setDepartment(String department) {
 		this.department = department;
 	}
 
-    //Setter / Getter 
 	public String getDepartment() {
 		return department;
 	}
 
-    // Methods
+	// ToString L
 	@Override
 	public String toString() {
-		return "Mentor Name: " + name +
-			   " (Dept: " + department + ")";
+		return "Mentor: " + name +
+			   "\nDept: " + department;
 	}
 }
-
-
