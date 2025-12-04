@@ -3,75 +3,69 @@ package student;
 import java.util.ArrayList;
 
 public class Student {
+	private String ID; // Hرقم هوية الطالب
+	private String Name; // H اسم الطالب
+	private ArrayList<String> Courses; // L قائمة الكورسات
+	private Mentor mentor; // H المشرف الأكاديمي
 
-	    private String ID; //H رقم هوية الطالب
-	    private String Name; //H اسم الطالب
-	    private ArrayList<String> Courses;//L قائمة الكورسات
-	    private Mentor mentor;//H المشرف الاكاديمي
-	    
-	    // Constructors H
-	    public Student() { 
-	        this.ID = null;
-	        this.Name = null;
-	        this.Courses = new ArrayList<>();
-	        this.mentor = null;
-	    }
-	    
-	    // Constructors H
-	    public Student(String ID, String Name, Mentor mentor) {
-	        this.ID = ID;
-	        this.Name = Name;
-	        this.Courses = new ArrayList<>();
-	        this.mentor = mentor;
-	    }
-	    
-	    //Setter / Getter H
-	    public void setID(String iD) { 
-	    	this.ID = iD;
-	    }
-	    
-	    //Setter / Getter H
-	    public String getID() { 
-	    	return ID; 
-	    }
+	// Constructor H
+	public Student() {
+		this.ID = null;
+		this.Name = null;
+		this.Courses = new ArrayList<>();
+		this.mentor = null;
+	}
 
-	    //Setter / Getter H
-	    public void setName(String name) { 
-	    	this.Name = name;
-	    }
-	    
-	    //Setter / Getter H
-	    public String getName() { 
-	    	return Name;
-	    }
+	// Constructor H
+	public Student(String ID, String Name, Mentor mentor) {
+		this.ID = ID;
+		this.Name = Name;
+		this.Courses = new ArrayList<>();
+		this.mentor = mentor;
+	}
 
-	    //Setter / Getter L
-	    public ArrayList<String> getCourses() { 
-	    	return Courses;
-	    }
-	    
-	    //Setter / Getter L
-	    public void addCourse(String courseName) { 
-	    	this.Courses.add(courseName); 
-	    }
-	    
-	    //Setter / Getter L
-	    public void setMentor(Mentor mentor) { 
-	    	this.mentor = mentor; 
-	    }
-	    
-	    //Setter / Getter L
-	    public Mentor getMentor() {
-	    	return mentor;
-	    }
+	// Setter Getter H
+	public void setID(String ID) {
+		this.ID = ID;
+	}
 
-	    // Methods H,L
-	    @Override
-	    public String toString() {
-	        return "ID: " + ID +
-	               "\nName: " + Name +
-	               "\nCourses: " + Courses +
-	               ((mentor != null) ? "\nMentor: " + mentor : "");
-	    }
+	public String getID() {
+		return ID;
+	}
+
+	// Setter Getter H
+	public void setName(String Name) {
+		this.Name = Name;
+	}
+
+	public String getName() {
+		return Name;
+	}
+
+	// Getter L للكورسات واضافة كورس جديد
+	public ArrayList<String> getCourses() {
+		return Courses;
+	}
+
+	public void addCourse(String course) {
+		this.Courses.add(course);
+	}
+
+	// Setter Getter L
+	public void setMentor(Mentor mentor) {
+		this.mentor = mentor;
+	}
+
+	public Mentor getMentor() {
+		return mentor;
 	}
 	
+	// ToString H,L
+	@Override 
+	public String toString() {
+		return "ID: " + ID + "\nName: " + Name +
+			   "\nCourses: " + Courses +
+			   ((mentor != null) ? "\n" + mentor : "");
+	}
+}
+
