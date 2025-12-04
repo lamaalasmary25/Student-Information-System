@@ -1,126 +1,123 @@
 package student;
 
 import java.util.Scanner;
-
-
-
-import java.io.IOException; //L
-import java.io.FileNotFoundException
+import java.io.IOException;//L
+import java.util.Arrays;
 
 public class Testoop {
 
 	public static void main(String[] args) {
+
+		// A تسجيل الدخول
+		Login login = new Login();
+		if (login.login()) {
+			System.out.println("Welcome!");
+		} else {
+			System.out.println("Exiting program...");
+			return;
+		}
 
 		Scanner keyboard = new Scanner(System.in);
 
 		// H إنشاء طالب جديد
 		ProjectStudent s1 = new ProjectStudent();
 
-		// إدخال بيانات الطالب H
-		System.out.print("Enter Your ID number: "); // إدخال رقم الهوية
+		//H إدخال بيانات الطالب
+		System.out.print("\nEnter Your ID number: ");
 		s1.setID(keyboard.nextLine());
 
-		System.out.print("Enter Your Name: "); // إدخال الاسم
+		System.out.print("Enter Your Name: ");
 		s1.setName(keyboard.nextLine());
 
-		System.out.print("Enter Student Type (DIPLOM, BACHELOR, MASTER, DOCTORATE): "); // إدخال النوع
+		System.out.print("Enter Student Type (DIPLOM, BACHELOR, MASTER, DOCTORATE): ");
 		s1.setType(Type.valueOf(keyboard.nextLine().toUpperCase()));
 
 		// H إدخال الكورسات والدرجات
-		System.out.print("How many courses: "); // عدد الكورسات
+		System.out.print("How many courses: ");
 		int numCourses = keyboard.nextInt();
 		keyboard.nextLine();
 
-		s1.setGrades(new double[numCourses][]); // إنشاء مصفوفة الدرجات
+		s1.setGrades(new double[numCourses][]); // إنشاء المصفوفة
 
 		for (int i = 0; i < numCourses; i++) {
-			System.out.print("Enter course " + (i + 1) + ": "); // اسم الكورس
+			System.out.print("Enter course " + (i + 1) + ": ");
 			String course = keyboard.nextLine();
 			s1.addCourse(course);
 
-			System.out.print("How many grades for " + course + "? "); // عدد الدرجات لكل كورس
+			System.out.print("How many grades for " + course + "? ");
 			int numGrades = keyboard.nextInt();
 			keyboard.nextLine();
 
 			for (int j = 0; j < numGrades; j++) {
-				System.out.print("Enter grade " + (j + 1) + ": "); // إدخال الدرجة
+				System.out.print("Enter grade " + (j + 1) + ": ");
 				double grade = keyboard.nextDouble();
 				keyboard.nextLine();
+
+				if (grade < 0)
+					grade = 0;
+				if (grade > 100)
+					grade = 100;
+
 				s1.addGrade(i, grade);
 			}
 		}
 
-		// إدخال بيانات المشرف H
-		System.out.print("Enter Mentor Name: "); // اسم المشرف
+		// H إدخال بيانات المشرف
+		System.out.print("Enter Mentor Name: ");
 		String mentorName = keyboard.nextLine();
-
-		System.out.print("Enter Mentor Department: "); // قسم المشرف
+		System.out.print("Enter Mentor Department: ");
 		String mentorDept = keyboard.nextLine();
-
 		s1.setMentor(new Mentor(mentorName, mentorDept));
 
-		// استخدام الميثودات H
+		// H ترتيب الدرجات لكل كورس
 		for (int i = 0; i < numCourses; i++) {
-			s1.sortGrades(i); // ترتيب درجات كل كورس
+			s1.sortGrades(i);
 		}
 
-		double total = s1.sumGrades(s1.getGrades(), 0, 0); // مجموع الدرجات
-
-		// H طباعة بيانات الطالب
-		System.out.println("\n   Student Info : ");
+		// H طباعة بيانات الطالب على الكونسول باستخدام toString() فقط
+		System.out.println("\n---- Information Student ----\n");
 		System.out.println(s1);
 
-		// تحقق من وجود الدرجة 100 في جميع الكورسات H
-		for (int i = 0; i < s1.getCourses().size(); i++) {
-			String courseName = s1.getCourses().get(i);
-			boolean found = s1.hasGrade(i, 100); // تحقق من الدرجة
-			System.out.println("Grade 100 found in course " +
-			courseName + "? " + (found ? "Yes" : "No"));
+		//F حساب المجموع الكلي لكل الدرجات للملف
+		double totalGrades = 0;
+		for (int i = 0; i < numCourses; i++) {
+			for (double g : s1.getGrades()[i])
+				totalGrades += g;
 		}
 
-		System.out.println("Total Grades: " + total); // F طباعة مجموع الدرجات
-	
-	try {
-	// إنشاء ملف //F
-    java.io.File file = new java.io.File("StudentInfo.txt");
+		// حفظ البيانات في الملف بشكل مرتب
+		try {
+			java.io.File file = new java.io.File("StudentInfo.txt");
+			java.io.FileWriter writer = new java.io.FileWriter(file);
 
-    // كاتب الملف
-    java.io.FileWriter writer = new java.io.FileWriter(file);
+			writer.write(s1 + "\n\n"); // بيانات الطالب الأساسية
 
-    // كتابة بيانات الطالب داخل الملف
-    writer.write("Student Information:\n");
-    writer.write("ID: " + s1.getID() + "\n");
-    writer.write("Name: " + s1.getName() + "\n");
-    writer.write("Type: " + s1.getType() + "\n");
-    writer.write("Mentor: " + s1.getMentor() + "\n\n");
+			// تفاصيل كل كورس + Total + Pass/Fail
+			for (int i = 0; i < s1.getCourses().size(); i++) {
+				String courseName = s1.getCourses().get(i);
+				double courseTotal = 0;
+				for (double g : s1.getGrades()[i])
+					courseTotal += g;
+				writer.write(courseName + " : " + Arrays.toString(s1.getGrades()[i]) + " ، Total: " + courseTotal
+						+ " → " + (s1.isPass(i) ? "Pass" : "Fail") + "\n");
+			}
 
-    writer.write("Courses and Grades:\n");
-    for (int i = 0; i < s1.getCourses().size(); i++) {
-        writer.write("Course: " + s1.getCourses().get(i) + " → ");
-        double[] g = s1.getGrades()[i];
-        for (double grade : g) writer.write(grade + " ");
-        writer.write("\n");
-    }
+			// كتابة المجموع الكلي
+			writer.write("\nTotal Grades : " + totalGrades + "\n");
+			writer.close();
 
-    writer.close();
-    System.out.println("File saved successfully!");
+			System.out.println("\nFile saved successfully!");
+			System.out.println("\n---- File ----\n");
 
-    // قراءة الملف بعد الحفظ
-    System.out.println("\nReading file content:\n");
+			// قراءة الملف بعد الحفظ
+			java.util.Scanner fileReader = new java.util.Scanner(file);
+			while (fileReader.hasNextLine()) {
+				System.out.println(fileReader.nextLine());
+			}
+			fileReader.close();
 
-    java.util.Scanner fileReader = new java.util.Scanner(file);
-
-    while (fileReader.hasNextLine()) {
-        System.out.println(fileReader.nextLine());
-    }
-
-    fileReader.close(); //F
-
-	
-	} catch (IOException e) {
-	System.out.println("Error saving file: " + e.getMessage());
-	}
-	
-	
+		} catch (IOException e) {
+			System.out.println("Error saving file: " + e.getMessage());
+		}
 	}
 }
