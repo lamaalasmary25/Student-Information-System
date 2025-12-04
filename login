@@ -1,37 +1,32 @@
-package project;//A
-public class Login {
+package student;
 
-    private String correctUsername = "Group2";//اسم المستخدم الصحيح
-    private String correctPassword = "1101";//كلمه السر الصحيحه
+import java.util.Scanner;
 
-    public boolean login() {
-        Scanner scanner = new Scanner(System.in);
+public class Login {// A
+	
+	// اسم المستخدم وكلمة السر الصحيحة
+	private String correctUsername = "Group3";
+	private String correctPassword = "1101";
 
-        System.out.print("Enter username: ");//ادخال اسم المستخدم
-        String username = scanner.nextLine();
+	//Method تسجيل الدخول
+	public boolean login() {
+		Scanner keyboard = new Scanner(System.in);
 
-        System.out.print("Enter password: ");//ادخال كلمه السر
-        String password = scanner.nextLine();
+		// ادخال اسم المستخدم
+		System.out.print("Enter username: ");
+		String username = keyboard.nextLine();
 
-        if (username.equals(correctUsername) && password.equals(correctPassword)) {// يتحقق اذا اسم المستخدم وكلمه السر صحيحه ام خطأه
-            System.out.println("Loing successful");//يطبعها اذا كان تسجيل الدخول ناجح
-            return true;
-        } else {
-            System.out.println("Incorrect username or password");//يطبعها اذا كان الدخول خطأ
-            return false;
-        }
-    }
-}
-public class Login {//A
-public static void main(String[] args) {
+		// ادخال كلمة السر
+		System.out.print("Enter password: ");
+		String password = keyboard.nextLine();
 
-Login login = new Login();
-
-        if (login.login()) {
-System.out.println("Welcome");
- }
- else{
- System.out.println("Exiting program...");
-}
-    }
+		// تحقق من اسم المستخدم وكلمة السر
+		if (username.equals(correctUsername) && password.equals(correctPassword)) {
+			System.out.println("Login successful");
+			return true;
+		} else {
+			System.out.println("Incorrect username or password");
+			return false;
+		}
+	}
 }
