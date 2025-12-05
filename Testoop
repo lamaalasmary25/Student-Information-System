@@ -86,8 +86,8 @@ public class Testoop {
 		}
 
 		// حفظ البيانات في الملف بشكل مرتب
-		try {
-			java.io.File file = new java.io.File("StudentInfo.txt");
+		try { //L
+			java.io.File file = new java.io.File("StudentInfo.txt"); //F
 			java.io.FileWriter writer = new java.io.FileWriter(file);
 
 			writer.write(s1 + "\n\n"); // بيانات الطالب الأساسية
@@ -116,8 +116,8 @@ public class Testoop {
 			}
 			fileReader.close();
 
-		} catch (IOException e) {
-			System.out.println("Error saving file: " + e.getMessage());
+		} catch (IOException e) { //L
+			System.out.println("Error saving file: " + e.getMessage()); //L
 		}
 	}
 }
