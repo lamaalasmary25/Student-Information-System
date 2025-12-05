@@ -1,43 +1,46 @@
 package student;
 
-import java.util.Scanner;
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;//L
 import java.util.Arrays;
+import java.util.Scanner;
 
-public class Testoop {
+public class StudentMain {
 
 	public static void main(String[] args) {
+		// TODO Auto-generated method stub
 
 		// A تسجيل الدخول
 		Login login = new Login();
-		if (login.login()) {
+		if (login.login())
 			System.out.println("Welcome!");
-		} else {
+		else {
 			System.out.println("Exiting program...");
 			return;
 		}
 
 		Scanner keyboard = new Scanner(System.in);
 
-		// H إنشاء طالب جديد
-		ProjectStudent s1 = new ProjectStudent();
+		// H إنشاء الطالب
+		StudentGraddes s1 = new StudentGraddes();
 
-		//H إدخال بيانات الطالب
+		// H بيانات الطالب
 		System.out.print("\nEnter Your ID number: ");
 		s1.setID(keyboard.nextLine());
 
 		System.out.print("Enter Your Name: ");
 		s1.setName(keyboard.nextLine());
 
-		System.out.print("Enter Student Type (DIPLOM, BACHELOR, MASTER, DOCTORATE): ");
-		s1.setType(Type.valueOf(keyboard.nextLine().toUpperCase()));
+		// H إدخال الميجور
+		System.out.print("Enter Student Major (CS, IT, COE, SWE, SYS, AI): ");
+		s1.setMajor(keyboard.nextLine().toUpperCase());
 
 		// H إدخال الكورسات والدرجات
 		System.out.print("How many courses: ");
 		int numCourses = keyboard.nextInt();
 		keyboard.nextLine();
-
-		s1.setGrades(new double[numCourses][]); // إنشاء المصفوفة
+		s1.setGrades(new double[numCourses][]);
 
 		for (int i = 0; i < numCourses; i++) {
 			System.out.print("Enter course " + (i + 1) + ": ");
@@ -52,47 +55,40 @@ public class Testoop {
 				System.out.print("Enter grade " + (j + 1) + ": ");
 				double grade = keyboard.nextDouble();
 				keyboard.nextLine();
-
 				if (grade < 0)
 					grade = 0;
 				if (grade > 100)
 					grade = 100;
-
 				s1.addGrade(i, grade);
 			}
 		}
 
-		// H إدخال بيانات المشرف
+		// H بيانات المشرف
 		System.out.print("Enter Mentor Name: ");
 		String mentorName = keyboard.nextLine();
+
 		System.out.print("Enter Mentor Department: ");
 		String mentorDept = keyboard.nextLine();
+
 		s1.setMentor(new Mentor(mentorName, mentorDept));
 
-		// H ترتيب الدرجات لكل كورس
-		for (int i = 0; i < numCourses; i++) {
+		// H ترتيب الدرجات
+		for (int i = 0; i < numCourses; i++)
 			s1.sortGrades(i);
-		}
 
-		// H طباعة بيانات الطالب على الكونسول باستخدام toString() فقط
-		System.out.println("\n---- Information Student ----\n");
+		// H طباعة المعلومات على الكونسول
+		System.out.println("\n... Information Student ...\n");
 		System.out.println(s1);
 
-		//F حساب المجموع الكلي لكل الدرجات للملف
-		double totalGrades = 0;
-		for (int i = 0; i < numCourses; i++) {
-			for (double g : s1.getGrades()[i])
-				totalGrades += g;
-		}
+		// F حساب المجموع الكلي
+		double totalGrades = s1.sumGrades(s1.getGrades(), 0, 0);
 
-		// حفظ البيانات في الملف بشكل مرتب
-		try { //L
-			java.io.File file = new java.io.File("StudentInfo.txt"); //F
-			java.io.FileWriter writer = new java.io.FileWriter(file);
+		// F,L حفظ في الملف
+		try {
+			File file = new File("StudentInfo.txt");
+			FileWriter writer = new FileWriter(file);
+			writer.write(s1 + "\n\n");
 
-			writer.write(s1 + "\n\n"); // بيانات الطالب الأساسية
-
-			// تفاصيل كل كورس + Total + Pass/Fail
 			for (int i = 0; i < s1.getCourses().size(); i++) {
 				String courseName = s1.getCourses().get(i);
 				double courseTotal = 0;
@@ -102,22 +98,20 @@ public class Testoop {
 						+ " → " + (s1.isPass(i) ? "Pass" : "Fail") + "\n");
 			}
 
-			// كتابة المجموع الكلي
 			writer.write("\nTotal Grades : " + totalGrades + "\n");
 			writer.close();
 
 			System.out.println("\nFile saved successfully!");
-			System.out.println("\n---- File ----\n");
+			System.out.println("\n... File ...\n");
 
-			// قراءة الملف بعد الحفظ
-			java.util.Scanner fileReader = new java.util.Scanner(file);
-			while (fileReader.hasNextLine()) {
+			Scanner fileReader = new Scanner(file);
+			while (fileReader.hasNextLine())
 				System.out.println(fileReader.nextLine());
-			}
 			fileReader.close();
 
-		} catch (IOException e) { //L
-			System.out.println("Error saving file: " + e.getMessage()); //L
+		} catch (IOException e) {
+			System.out.println("Error saving file: " + e.getMessage());
 		}
 	}
+
 }
