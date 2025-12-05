@@ -42,7 +42,7 @@ public class Student {
 		return Name;
 	}
 
-	// Getter L للكورسات واضافة كورس جديد
+	// Getter / Setter L
 	public ArrayList<String> getCourses() {
 		return Courses;
 	}
@@ -59,13 +59,14 @@ public class Student {
 	public Mentor getMentor() {
 		return mentor;
 	}
-	
+
 	// ToString H,L
-	@Override 
+	@Override
 	public String toString() {
-		return "ID: " + ID + "\nName: " + Name +
+		return "ID: " + ID +
+			   "\nName: " + Name +
 			   "\nCourses: " + Courses +
 			   ((mentor != null) ? "\n" + mentor : "");
 	}
 }
-
+	
