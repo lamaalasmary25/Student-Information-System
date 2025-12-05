@@ -3,7 +3,7 @@ package student;
 import java.util.Scanner;
 
 public class Login {// A
-	
+
 	// اسم المستخدم وكلمة السر الصحيحة
 	private String correctUsername = "Group3";
 	private String correctPassword = "1101";
