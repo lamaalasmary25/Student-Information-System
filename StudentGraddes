@@ -83,13 +83,18 @@ public class StudentGraddes extends Student {
 
 	// ToString H
 	@Override
-	public String toString() {
-		String result = super.toString();
-		result += "\nMajor: " + major + "\nGrades:";
-		for (double[] courseGrades : grades) {
-			result += "\n" + Arrays.toString(courseGrades);
+	public String toString() { // نستدعي toString() في Student (الأب)
+		String s = super.toString();
+		s += "\nMajor: " + (major != null ? major : "N/A") + "\n"; // نضيف التخصص
+
+		// الدرجات تظهر فقط إذا دخلها المستخدم
+		if (grades != null) {
+			for (double[] g : grades) {
+				if (g != null && g.length > 0)
+					s += Arrays.toString(g) + "\n";
+			}
 		}
-		return result;
+		return s;
 	}
 
 }
