@@ -10,9 +10,9 @@ public class StudentMain {
 	public static void main(String[] args) {
 
 		Scanner keyboard = new Scanner(System.in); // لإنشاء كائن لإدخال المستخدم
-		StudentGraddes s1 = new StudentGraddes(); // H إنشاء كائن الطالب مع الدرجات
+		StudentGraddes s1 = new StudentGraddes(); //H  إنشاء كائن الطالب مع الدرجات
 
-		// A تسجيل الدخول
+		//A  تسجيل الدخول
 		Login login = new Login();
 		if (!login.login()) { // التحقق من اسم المستخدم وكلمة المرور
 			System.out.println("Exiting program...");
@@ -22,7 +22,7 @@ public class StudentMain {
 
 		boolean exit = false; // متغير للتحكم في الحلقة الرئيسية للقائمة
 
-		// H الحلقة الرئيسية للقائمة menu-based
+		//  الحلقة الرئيسية للقائمة menu-based
 		while (!exit) {
 			// H عرض الخيارات للمستخدم
 			System.out.println("\n... Student Information System Menu ...");
@@ -38,14 +38,14 @@ public class StudentMain {
 			keyboard.nextLine(); // تنظيف الـ buffer بعد إدخال رقم الخيار
 
 			switch (choice) {
-			case 1: // إدخال بيانات الطالب
+			case 1: //H إدخال بيانات الطالب
 				System.out.print("Enter Your ID number : ");
 				s1.setID(keyboard.nextLine());
 
 				System.out.print("Enter Your Name: ");
 				s1.setName(keyboard.nextLine());
 
-				// H التحقق من صحة التخصص
+				//H  التحقق من صحة التخصص
 				String major;
 				do {
 					System.out.print("Enter Student Major (CS, IT, COE, SWE, SYS, AI): ");
@@ -54,7 +54,7 @@ public class StudentMain {
 				s1.setMajor(major);
 				break;
 
-			case 2: // H إضافة الكورسات والدرجات
+			case 2: //H  إضافة الكورسات والدرجات
 				System.out.print("Number of courses: ");
 				int numCourses = keyboard.nextInt();
 				keyboard.nextLine();
@@ -85,7 +85,7 @@ public class StudentMain {
 				}
 				break;
 
-			case 3: // H إدخال بيانات المشرف
+			case 3: //H  إدخال بيانات المشرف
 				System.out.print("Enter Mentor Name: ");
 				String mName = keyboard.nextLine();
 
@@ -95,16 +95,37 @@ public class StudentMain {
 				s1.setMentor(new Mentor(mName, mDept));
 				break;
 
-			case 4: // عرض معلومات الطالب
-				if (s1.getGrades() != null) {
-					for (int i = 0; i < s1.getGrades().length; i++)
-						s1.sortGrades(i);
-				}
+			case 4: //H عرض معلومات الطالب
 				System.out.println("\n... Student Info ...");
-				System.out.println(s1);
-				break;
+				System.out.println(s1); // طباعة البيانات الأساسية (ID, Name, Mentor, Major)
 
-			case 5: // F,L حفظ البيانات في ملف نصي
+				double totalAll = 0;
+				if (s1.getGrades() != null) {
+					totalAll = s1.sumGrades(s1.getGrades(), 0, 0);
+				}
+				
+				System.out.println("\nGrades:");
+				for (int i = 0; i < s1.getCourses().size(); i++) {
+					if (s1.getGrades()[i] != null && s1.getGrades()[i].length > 0) {
+						double courseTotal = 0;
+						for (double g : s1.getGrades()[i])
+							courseTotal += g;
+
+						// طباعة الدرجات + المجموع الكلي للكورس + Pass/Fail
+						System.out.println(s1.getCourses().get(i) + ": " +
+						                   Arrays.toString(s1.getGrades()[i])+
+						                   " , Total: " + courseTotal + " = " +
+						                   (s1.isPass(i) ? "Pass" : "Fail"));
+					} else {
+						System.out.println(s1.getCourses().get(i) + ": No grades entered yet");
+					}
+				}
+
+				//F المجموع الكلي لجميع الدرجات
+				System.out.println("\nTotal Grades (All Courses): " + totalAll);
+				
+				break;
+			case 5: //F,L  حفظ البيانات في ملف نصي
 				try (FileWriter writer = new FileWriter("StudentInfo.txt")) {
 					writer.write(s1 + "\n\n");
 
@@ -123,7 +144,7 @@ public class StudentMain {
 				}
 				break;
 
-			case 6: // H الخروج من البرنامج
+			case 6: //H  الخروج من البرنامج
 				exit = true;
 				System.out.println("\nExiting Program...");
 				break;
