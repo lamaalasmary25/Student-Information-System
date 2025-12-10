@@ -73,28 +73,23 @@ public class StudentGraddes extends Student {
 
 	// Method F,H التحقق إذا الكورس ناجح أو راسب
 	public boolean isPass(int courseIndex) {
-		if (grades == null || courseIndex < 0 || courseIndex >= grades.length || grades[courseIndex] == null)
-			return false;
-		double sum = 0;
-		for (double g : grades[courseIndex])
-			sum += g;
-		return sum >= 60;
+	    if (grades == null || courseIndex < 0 || courseIndex >= grades.length || grades[courseIndex] == null)
+	        return false;
+
+	    double sum = 0;
+	    for (double g : grades[courseIndex])
+	        sum += g;
+
+	    // إذا مجموع درجات الكورس ≥ 60 → Pass
+	    return sum >= 60;
 	}
 
 	// ToString H
 	@Override
-	public String toString() { // نستدعي toString() في Student (الأب)
-		String s = super.toString();
-		s += "\nMajor: " + (major != null ? major : "N/A") + "\n"; // نضيف التخصص
-
-		// الدرجات تظهر فقط إذا دخلها المستخدم
-		if (grades != null) {
-			for (double[] g : grades) {
-				if (g != null && g.length > 0)
-					s += Arrays.toString(g) + "\n";
-			}
-		}
-		return s;
+	public String toString() {
+		String result = super.toString();
+		
+		return result;
 	}
 
 }
